@@ -29,7 +29,15 @@
   - Bài 4: I-007 `pose_dao_lr`, I-008 `pose_occ_out`, I-009 `pose_thieu_scope`, I-010 `thieu_pose`.
 - Mẫu đối chứng ngoài cờ (I-011): ann 198, ảnh 29. Người bị ghế trẻ em che, chỉ 5/17 điểm Visible, nhưng đã ghi `UNCERTAIN_SCOPE`. Đây là ca hợp lệ, script không cờ là đúng.
 
-**5. Kiểm chéo.** Tôi chạy `python -m unittest discover -s tests` sau khi gộp nhánh của Khánh: 8/8 test đạt. Tôi tạo và merge PR #2 vào `main` sau khi xác nhận không có conflict.
+**5. Phần tuỳ chọn OMS nâng cao (điểm cộng).** Hàm `tuychon_oms_nang_cao` có bốn quy tắc:
+- `seat_theo_hong`: trung điểm hông 12–13 nằm ở vùng ghế khác seat, vùng ghế lấy từ `so_do_ghe.json`.
+- `belt_khong_can_cu`: `belt=fastened` nhưng hai vai không Visible và không có mặt nạ dây chéo nào trên người.
+- `ghe_tre_lech`: trẻ nằm trong box ghế trẻ em nhưng khác seat.
+- `ghe_tre_khong_tre`: ghế trẻ em không có trẻ. Để tách ghế trống (hợp lệ) với ghế có trẻ nhưng thiếu nhãn, script đo độ lệch chuẩn độ sáng trong lòng ghế: ghế trống khoảng 5, ghế có trẻ khoảng 23–27. Chỉ cờ khi giá trị này lớn hơn 15.
+
+Kết quả trên lô luyện: phần OMS nâng cao bắt đủ 3/3 lỗi (`seat_theo_dau`, `belt_doan`, `thieu_tre`) và không cờ nhầm hai ca hợp lệ (ghế trống ở ảnh 16, ca bị che nhưng thấy dây ở ann 77). Precision điểm cộng đạt 100%. Trên CAB-B01, bốn cờ đã xác nhận bằng ảnh là I-028 → I-031.
+
+**6. Kiểm chéo.** Tôi chạy `python -m unittest discover -s tests` sau khi gộp nhánh của Khánh: 8/8 test đạt. Tôi tạo và merge PR #2 vào `main` sau khi xác nhận không có conflict.
 
 ## Điều rút ra
 
@@ -40,4 +48,8 @@
 
 Tôi thêm hai điều kiện loại trừ vào quy tắc. Thứ nhất, bỏ qua khi có mặt nạ diagonal nằm trong box người. Thứ hai, bỏ qua khi cả hai vai không Visible. Sau khi sửa, quy tắc không còn cờ nhầm trên lô luyện, và vẫn bắt đúng ca thiếu mặt nạ thật (ảnh 8, ann 43).
 
-**Phần có thể bỏ lọt.** Hai ca bị loại trừ ở trên không còn bị cờ `thieu_mat_na` nữa. Nếu nhóm không làm quy tắc tuỳ chọn `seat_theo_hong` và `belt_khong_can_cu`, những lỗi này sẽ lọt hoàn toàn. Ngưỡng trùng 30% của `mat_na_trung` cũng có thể bỏ sót hai mặt nạ trùng một phần nhỏ. Tôi sẽ xử lý bằng cách viết `tuychon_oms_nang_cao` để bắt lại hai loại trên. Từ ca này tôi rút ra: mỗi cờ là một câu hỏi, phải mở ảnh xem trước khi chọn cách sửa. Cờ báo "thiếu mặt nạ" không có nghĩa là việc cần làm luôn là vẽ thêm mặt nạ.
+**Phần có thể bỏ lọt.** Hai ca bị loại trừ ở trên không còn bị cờ `thieu_mat_na` nữa. Vì vậy tôi đã viết `seat_theo_hong` và `belt_khong_can_cu` trong phần tuỳ chọn để bắt lại đúng loại lỗi (lô chấm: I-029, I-031). Vẫn còn hai chỗ có thể lọt:
+- Ngưỡng trùng 30% của `mat_na_trung` có thể bỏ sót hai mặt nạ chỉ trùng một phần nhỏ.
+- Ngưỡng độ sáng của `ghe_tre_khong_tre` có thể bỏ sót trẻ bị chăn che kín trong ghế.
+
+Cờ của quy tắc này để mức `thap` và phải mở ảnh trước khi kết luận. Từ ca này tôi rút ra: mỗi cờ là một câu hỏi, phải mở ảnh xem trước khi chọn cách sửa. Cờ báo "thiếu mặt nạ" không có nghĩa là việc cần làm luôn là vẽ thêm mặt nạ.
