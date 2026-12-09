@@ -13,7 +13,7 @@
 - **Kiểm thử tự động & xác nhận trên lô:**
   - Bổ sung 3 unit test mới trong `tests/test_qc.py` (`11/11` test pass).
   - Chạy `src/cham_report.py` trên `luyen/CAB-L01`: toàn bộ lỗi `hoso` bắt buộc đạt **100% recall** và **0 cờ nhầm**.
-  - Đối chiếu dữ liệu `lo/CAB-B01/hoso/` và ghi 16 dòng `I-001`–`I-016` đã xác nhận vào `ket-qua/issue_list.csv`, đồng thời kiểm tra mẫu ngoài cờ (`cab_2019.mp4` với ghi chú `"GPS tắt khi thu"`, hợp lệ).
+  - Đối chiếu dữ liệu `lo/CAB-B01/hoso/` và ghi 16 dòng `I-012`–`I-027` đã xác nhận vào `ket-qua/issue_list.csv`, đồng thời kiểm tra mẫu ngoài cờ (`cab_2019.mp4` với ghi chú `"GPS tắt khi thu"`, hợp lệ).
 
 ## Điều rút ra
 
