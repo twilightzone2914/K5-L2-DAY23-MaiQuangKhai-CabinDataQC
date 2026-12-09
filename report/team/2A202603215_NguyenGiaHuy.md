@@ -71,7 +71,7 @@ Các kết luận trên dựa vào frame mẫu và dữ liệu đối chiếu. T
 - Đã kiểm tra bản tích hợp đủ TODO-1 đến TODO-7, chạy lại kiểm thử và xác nhận report CAB-B01 tái tạo được.
 - Danh sách issue hiện có 43 dòng, gồm 12 issue DMS của em và 31 dòng của đồng đội. Đủ toàn bộ 8 cờ OMS mức cao; HUY-011 ghi rõ trường hợp hợp lệ bị gắn cờ.
 - [Ô 4 của nhóm](group_report.md) đã được cập nhật theo report mới. Thư mục báo cáo có đủ bài của cả bốn thành viên; quyết định lô vẫn là Rework theo các lỗi đã xác nhận.
-- Ô 5 được lưu tại `local/tu_cham_2A202603215.csv` để nộp riêng trên LMS. Cả hai hàm tùy chọn DMS và vị trí Bài 3 đã được hoàn thành và kiểm thử.
+- Ô 5 được lưu tại `local/tu_cham_2A202603215.csv` và đưa lên repo theo hướng dẫn mới của Coach Huỳnh Văn Nghĩa. Em nộp URL repo trên LMS. Cả hai hàm tùy chọn DMS và vị trí Bài 3 đã được hoàn thành và kiểm thử.
 
 ## Điều rút ra
 
