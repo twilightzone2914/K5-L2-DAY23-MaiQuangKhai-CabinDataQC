@@ -55,7 +55,14 @@ oms,31,ann=206,thieu_pose,cao,Bài 4,person không có skeleton pose
 hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,toạ độ trần không có chữ GPS
 hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên dạng chữ thường/chấm trong metadata
 hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,biển số xe trong metadata
+dms,cab_1008,122-177,mar_vs_nhan,tb,DMS × Bài 3,"mouth không phải yawn nhưng MAR > 0.2204 trong 56 frame; ngưỡng thử nghiệm theo clip, cần xem miệng và điểm môi trước khi sửa"
+dms,cab_1003,,lech_kich_ban,tb,DMS,"kịch bản DMS-03: eyes_closed: đã gán 1, kỳ vọng 2"
+dms,cab_1005,,lech_kich_ban,tb,DMS,"kịch bản DMS-05: eyes_closed: đã gán 1, kỳ vọng 0"
+dms,cab_1007,,lech_kich_ban,tb,DMS,"kịch bản DMS-07: eyes_closed: đã gán 2, kỳ vọng 1"
 oms,15,ann=106;107,ghe_tre_lech,tb,Bài 1,trẻ 107 seat=S5 nằm trong ghế trẻ em 106 seat=S4
 oms,33,ann=219,belt_khong_can_cu,tb,Bài 1,"belt=fastened nhưng hai vai không Visible, không thấy dây (nên là unknown)"
 oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S3 có vật bên trong (std=27) nhưng không có person child: thiếu nhãn trẻ?
 oms,38,ann=246,seat_theo_hong,tb,Bài 1 × Bài 4,seat=S4 nhưng trung điểm hông (959;319) ở vùng S3
+dms,cab_1001,180-181,nhay_diem,tb,Bài 3,group F1: skeleton moingoai dịch chuyển >10% bề rộng mặt giữa hai frame liên tiếp
+dms,cab_1006,122-188,thu_tu_doc,thap,Bài 3,"group F1: thứ tự dọc mắt < mũi < miệng không thỏa; cần xem tư thế đầu, mặt ngửa có thể hợp lệ"
+dms,cab_1007,90-90,diem_ngoai_hop,tb,Bài 3,group F1: Point ID 11 nằm ngoài hộp mặt
